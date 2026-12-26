@@ -99,7 +99,7 @@ items=[
 {name:"3. Official SAT questions",mins:15,desc:"Use the Student Question Bank. Filter to the matching domain and skill; do 6–8 questions.",url:"https://satsuite.collegeboard.org/practice/student-question-bank",label:"College Board Student Question Bank"},
 {name:"4. Error log + recall",mins:10,desc:"Add missed questions to Mistakes. Redo two old misses without looking at notes.",url:"#mistakesSection",label:"Open your mistake log"}
 ];}
-el("todayLabel").textContent=dow===0?dayNames[dow]+", "+now.toLocaleDateString()+" · Rest day":dayNames[dow]+", "+now.toLocaleDateString()+" · 60 minutes · Week "+(week+1)+" of 10";
+el("todayLabel").textContent=dow===0?dayNames[dow]+", "+now.toLocaleDateString()+" · Rest day":dayNames[dow]+", "+now.toLocaleDateString()+" · 60 minutes · Week "+(week+1)+" of 9";
 let checks=state.checks[iso]||[];
 el("tasks").innerHTML=items.map((t,i)=>'<div class="task"><input type="checkbox" data-task="'+i+'" '+(checks.includes(i)?"checked":"")+' '+(dow===0?"disabled":"")+'><div><strong>'+t.name+'</strong><small>'+t.desc+'</small>'+(t.url?'<small><a href="'+t.url+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(t.label)+' ↗</a></small>':"")+'</div><span class="minutes">'+t.mins+' min</span></div>').join("");
 el("tasks").querySelectorAll("input").forEach(x=>x.onchange=()=>{let a=state.checks[iso]||[];state.checks[iso]=x.checked?[...new Set([...a,+x.dataset.task])]:a.filter(n=>n!==+x.dataset.task);save();progressTasks()});
