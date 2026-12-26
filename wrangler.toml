@@ -1,0 +1,9 @@
+name = "scorepath-sat-tutor"
+main = "worker/index.js"
+compatibility_date = "2026-12-26"
+
+[vars]
+# Set this to the exact GitHub Pages origin (no path or trailing slash).
+ALLOWED_ORIGIN = "https://kavishff248.github.io"
+# Optional: set OPENAI_MODEL in Cloudflare variables if your API account uses another model.
+OPENAI_MODEL = "gpt-6.3-astra"
