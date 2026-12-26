@@ -112,7 +112,8 @@ for(let w=0;w<scheduleWeeks.length;w++){
 let rows="",days=[["Monday",0],["Tuesday",1],["Wednesday",2],["Thursday",3],["Friday",4],["Saturday",5]];
 for(let [day,slot] of days){
 let date=new Date(start);date.setDate(start.getDate()+w*7+slot);
-let topic=scheduleWeeks[w][slot],type=slot===0||slot===3?"Reading & Writing":slot===1||slot===4?"Math":"Mixed practice";\nif(date.toISOString().slice(0,10)==="2027-03-06"){topic="SAT test day";type="Official test";}
+let topic=scheduleWeeks[w][slot],type=slot===0||slot===3?"Reading & Writing":slot===1||slot===4?"Math":"Mixed practice";
+if(date.toISOString().slice(0,10)==="2027-03-06"){topic="SAT test day";type="Official test";}
 let instruction=date.toISOString().slice(0,10)==="2027-03-06"?"No studying today. Eat breakfast, arrive early, and follow the test center instructions.":slot===5?"Take a timed set or full module, review every wrong answer, and record the score.":slot===0?"Learn the rule, complete 8–10 targeted questions, then explain the rule in your own words.":slot===1?"Study the formula or method, solve 8–10 questions, and draw a quick diagram for each geometry problem.":slot===2?"Read the data carefully, solve 8–10 questions, and explain what the numbers do and do not prove.":slot===3?"Read short passages, answer 8–10 questions, and point to the exact evidence for each answer.":"Work 8–10 problems, show each step, and check answers with Desmos only after trying by hand.";
 rows+='<div class="dayrow"><div class="dayname">'+day+'<small>'+date.toLocaleDateString(undefined,{month:"short",day:"numeric"})+'</small></div><div><strong>'+topic+'</strong><small>'+type+' · '+instruction+'</small></div></div>';
 }
