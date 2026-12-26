@@ -91,7 +91,7 @@ else if(dow===0){items=[{name:"Sunday break",mins:0,desc:"No SAT work today. Res
 else{
 let topics=(WEEK_TOPICS.slice(0,7).concat([WEEK_TOPICS[8],WEEK_TOPICS[9]]))[week],slot=dow===1?0:dow===2?1:dow===3?2:dow===4?3:dow===5?4:5;
 let topic=topics[slot],kind=slot===0||slot===3?"grammar":slot===1||slot===4?"math":"psda";
-let vid=kind==="grammar"?VIDEO_LINKS.grammar:kind==="psda"?VIDEO_LINKS.psda:VIDEO_LINKS.math;
+let vid=slot===3?VIDEO_LINKS.reading:kind==="grammar"?VIDEO_LINKS.grammar:kind==="psda"?VIDEO_LINKS.psda:VIDEO_LINKS.math;
 let practice=slot===0||slot===3?"https://www.khanacademy.org/test-prep/sat-reading-and-writing":"https://www.khanacademy.org/test-prep/digital-sat";
 items=[
 {name:"1. Learn: "+topic,mins:15,desc:"Watch 10–15 minutes. Pause before each example and try it first. Write one rule and one worked example." ,url:vid[1],label:vid[0]},
@@ -112,8 +112,8 @@ for(let w=0;w<scheduleWeeks.length;w++){
 let rows="",days=[["Monday",0],["Tuesday",1],["Wednesday",2],["Thursday",3],["Friday",4],["Saturday",5]];
 for(let [day,slot] of days){
 let date=new Date(start);date.setDate(start.getDate()+w*7+slot);
-let topic=scheduleWeeks[w][slot],type=slot===0||slot===3?"Reading & Writing":slot===1||slot===4?"Math":"Mixed practice";
-let instruction=slot===5?"Take a timed set or full module, review every wrong answer, and record the score.":slot===0?"Learn the rule, complete 8–10 targeted questions, then explain the rule in your own words.":slot===1?"Study the formula or method, solve 8–10 questions, and draw a quick diagram for each geometry problem.":slot===2?"Read the data carefully, solve 8–10 questions, and explain what the numbers do and do not prove.":slot===3?"Read short passages, answer 8–10 questions, and point to the exact evidence for each answer.":"Work 8–10 problems, show each step, and check answers with Desmos only after trying by hand.";
+let topic=scheduleWeeks[w][slot],type=slot===0||slot===3?"Reading & Writing":slot===1||slot===4?"Math":"Mixed practice";\nif(date.toISOString().slice(0,10)==="2027-03-06"){topic="SAT test day";type="Official test";}
+let instruction=date.toISOString().slice(0,10)==="2027-03-06"?"No studying today. Eat breakfast, arrive early, and follow the test center instructions.":slot===5?"Take a timed set or full module, review every wrong answer, and record the score.":slot===0?"Learn the rule, complete 8–10 targeted questions, then explain the rule in your own words.":slot===1?"Study the formula or method, solve 8–10 questions, and draw a quick diagram for each geometry problem.":slot===2?"Read the data carefully, solve 8–10 questions, and explain what the numbers do and do not prove.":slot===3?"Read short passages, answer 8–10 questions, and point to the exact evidence for each answer.":"Work 8–10 problems, show each step, and check answers with Desmos only after trying by hand.";
 rows+='<div class="dayrow"><div class="dayname">'+day+'<small>'+date.toLocaleDateString(undefined,{month:"short",day:"numeric"})+'</small></div><div><strong>'+topic+'</strong><small>'+type+' · '+instruction+'</small></div></div>';
 }
 let sunday=new Date(start);sunday.setDate(start.getDate()+w*7+6);
