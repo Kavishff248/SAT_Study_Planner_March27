@@ -1,0 +1,13 @@
+# Node / Wrangler
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+
+# Local editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
